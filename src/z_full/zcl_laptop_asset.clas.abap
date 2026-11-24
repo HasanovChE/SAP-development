@@ -1,0 +1,23 @@
+CLASS zcl_laptop_asset DEFINITION
+  PUBLIC
+  INHERITING FROM zcl_base_asset
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+    INTERFACES if_oo_adt_classrun.
+
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ZCL_LAPTOP_ASSET IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+DATA(ana) = 'ana'.
+
+  ENDMETHOD.
+ENDCLASS.

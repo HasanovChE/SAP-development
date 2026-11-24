@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_DTSAPFIORIAPP'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_DTSAPFIORIAPP'
+  }
+}
+define service ZUI_DTSAPFIORIAPP_O4 provider contracts odata_v4_ui {
+  expose ZC_DTSAPFIORIAPP;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZSD_ITASSETS'
+define service ZSD_ITASSETS {
+  expose ZI_IT_ASSETS as ASSETS;
+}

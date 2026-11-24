@@ -1,0 +1,6 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+define behavior for ZDERMM_A_FILE_STREAM alias StreamProperties
+{
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_DTUSERS'
+@MappingRole: true
+define role ZR_DTUSERS {
+  grant select on ZR_DTUSERS
+  where TRUE;
+}

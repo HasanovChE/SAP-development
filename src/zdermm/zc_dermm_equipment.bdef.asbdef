@@ -1,0 +1,40 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_DERMM_EQUIPMENT alias Equipment
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use action StartMaintenance;
+  use action CompleteMaintenance;
+  use action MarkReady;
+  use action ValidateImmediate;
+
+///////////////////////////////////////////// UPLOAD FILE
+  use action uploadFile;
+
+  use association _Maintenance { create; with draft; }
+
+}
+
+define behavior for ZC_DERMM_MAINTENANCE alias Maintenance
+{
+  use update;
+  use delete;
+
+  use action Start;
+  use action Complete;
+
+  use association _Equipment { with draft; }
+
+}

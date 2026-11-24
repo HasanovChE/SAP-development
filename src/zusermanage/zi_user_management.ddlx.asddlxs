@@ -1,0 +1,8 @@
+@Metadata.layer: #CORE
+annotate entity ZI_USER_MANAGEMENT
+    with 
+{
+@EndUserText.label: 'Id'
+    Id;
+
+}

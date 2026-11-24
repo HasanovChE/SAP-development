@@ -1,0 +1,12 @@
+@EndUserText.label: 'Access Control Maintenance'
+@MappingRole: true
+define role ZAC_DERMM_MAINT {
+    grant
+        select
+            on
+                ZI_DERMM_MAINTENANCE
+                    where
+                        technician = 'literal_value'
+                        or status = aspect user;
+                        
+}

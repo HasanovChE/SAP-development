@@ -1,0 +1,29 @@
+managed implementation in class zbp_i_user_management unique;
+strict ( 2 );
+
+define behavior for ZI_USER_MANAGEMENT alias User
+persistent table zdt_users
+lock master
+authorization master ( instance )
+early numbering
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) Id ;
+
+  validation validateAge on save { field Age; create; update; }
+  validation validateName on save { field Firstname, Lastname; create; update; }
+
+  mapping for zdt_users
+  {
+    Id = id;
+    Firstname = firstname;
+    Lastname = lastname;
+    Age = age;
+    Salary = salary;
+    Active = active;
+    Role = role;
+  }
+}

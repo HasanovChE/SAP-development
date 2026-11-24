@@ -1,0 +1,32 @@
+managed implementation in class ZBP_R_DTUSERS unique;
+strict ( 2 );
+extensible;
+define behavior for ZR_DTUSERS alias ZrDtusers
+persistent table ZDT_USERS
+extensible
+lock master
+authorization master( global )
+{
+  field ( mandatory : create )
+   ID;
+
+  field ( readonly : update )
+   ID;
+
+
+  create;
+  update;
+  delete;
+
+  mapping for ZDT_USERS corresponding extensible
+  {
+    ID = ID;
+    Firstname = FIRSTNAME;
+    Lastname = LASTNAME;
+    Age = AGE;
+    Salary = SALARY;
+    Active = ACTIVE;
+    Role = ROLE;
+  }
+
+}

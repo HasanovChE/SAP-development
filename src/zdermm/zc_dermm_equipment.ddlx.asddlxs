@@ -1,0 +1,121 @@
+@Metadata.layer: #CUSTOMER
+@EndUserText.label: 'PROJECTION CDS'
+annotate entity ZC_DERMM_EQUIPMENT with 
+{
+  // -------------------------------------------------------------
+  // Header / Identification Facets
+  // -------------------------------------------------------------
+  @UI.facet: [
+    {
+      id:              'EquipmentHeader',
+      purpose:         #STANDARD,
+      type:            #IDENTIFICATION_REFERENCE,
+      label:           'Equipment Details',
+      position:        10
+    },
+    {
+      id:              'MaintenanceTab',
+      purpose:         #STANDARD,
+      type:            #LINEITEM_REFERENCE,
+      label:           'Maintenance History',
+      position:        20,
+      targetElement:   '_Maintenance'
+    }
+  ]
+
+  // -------------------------------------------------------------
+  // Field-Level Annotations
+  // -------------------------------------------------------------
+  
+  @UI.hidden: true
+  EquipmentUUID;
+  
+//@UI.selectionField: [ { position: 10 } ]
+//@Consumption.filter: { defaultValue: '2026' } // Triggers the auto-load upon opening
+  
+///////////////////////////////////////////////////////////////////////////////////////// UPLOAD FILE
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }, { type: #FOR_ACTION, dataAction: 'uploadFile', label: 'Upload', position: 5 },
+  { type: #FOR_ACTION, dataAction: 'StartMaintenance', label: 'StartMaintenance', position: 5, inline: true},
+  { type: #FOR_ACTION, dataAction: 'CompleteMaintenance', label: 'CompleteMaintenance', position: 5},
+  { type: #FOR_ACTION, dataAction: 'MarkReady', label: 'MarkReady', position: 5 },
+  { type: #FOR_ACTION, dataAction: 'ValidateImmediate', label: 'ValidateImmediate', position: 5} ]
+  @UI.identification: [{ position: 10 }]
+  @EndUserText.label: 'Equipment ID'
+  EquipmentID;
+
+  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @UI.selectionField:  [{ position: 10 }]
+  @EndUserText.label: 'Type'
+  EquipmentType;
+
+  @UI.lineItem:       [{ position: 30, importance: #MEDIUM }]
+  @UI.identification: [{ position: 30 }]
+  @EndUserText.label: 'Model'
+  Model;
+
+  @UI.identification: [{ position: 40 }]
+  @EndUserText.label: 'Serial Number'
+  SerialNumber;
+
+  @UI.lineItem:       [{ position: 50, importance: #MEDIUM }]
+  @UI.identification: [{ position: 50 }]
+  @EndUserText.label: 'Unit Code'
+  UnitCode;
+
+  @UI.lineItem:       [{ position: 60, importance: #MEDIUM }]
+  @UI.identification: [{ position: 60 }]
+  @UI.selectionField:  [{ position: 20 }]
+  @EndUserText.label: 'Location'
+  Location;
+
+  @UI.lineItem:       [{ position: 70, importance: #HIGH, criticality: 'Criticality' }]
+  @UI.identification: [{ position: 70, criticality: 'Criticality' }]
+  @UI.selectionField:  [{ position: 30 }]
+  @EndUserText.label: 'Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZIVALUEHELPEQPSTATUS', element: 'Value' },
+                                     useForValidation: true }]
+  Status;
+
+
+
+@UI.lineItem:       [{ position: 80, importance: #HIGH, type: #AS_DATAPOINT }]
+@UI.dataPoint:      { title: 'Readiness (%)', visualization: #PROGRESS, targetValue: 100 }
+@UI.identification: [{ position: 85 }]
+@EndUserText.label: 'Readiness'
+  ReadinessPercentage;
+
+  @UI.lineItem:       [{ position: 90, importance: #LOW }]
+  @UI.identification: [{ position: 80 }]
+  @EndUserText.label: 'Last Service Date'
+  LastServiceDate;
+
+  @UI.lineItem:       [{ position: 100, importance: #HIGH }]
+  @UI.identification: [{ position: 90 }]
+  @EndUserText.label: 'Next Service Date'
+  NextServiceDate;
+  
+  @UI.lineItem:       [{ position: 110, importance: #HIGH, criticality: 'Criticality' }]
+  @UI.identification: [{ position: 110, criticality: 'Criticality' }]
+  @UI.selectionField:  [{ position: 100 }]
+  @EndUserText.label: 'Criticality'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZIVALUEHELPEQPCRITICALLY', element: 'Value' },
+                                     useForValidation: true }]
+  Criticality;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+  
+}

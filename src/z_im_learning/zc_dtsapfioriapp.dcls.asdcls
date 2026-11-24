@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_DTSAPFIORIAPP'
+@MappingRole: true
+define role ZC_DTSAPFIORIAPP {
+  grant select on ZC_DTSAPFIORIAPP
+  where INHERITING CONDITIONS FROM ENTITY ZR_DTSAPFIORIAPP REPLACING { ROOT WITH _BaseEntity };
+}

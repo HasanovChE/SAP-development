@@ -1,0 +1,63 @@
+@Metadata.layer: #CUSTOMER
+annotate view ZC_DERMM_MAINTENANCE with
+{
+    @UI.facet: [
+    { id: 'General',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'General Information', targetQualifier: 'General',  position: 10 },
+    { id: 'Timing',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Status & Timing',     targetQualifier: 'Timing',   position: 20 }
+  ]
+
+  @UI.hidden: true
+  MaintenanceUUID;
+
+  @UI.hidden: true
+  EquipmentUUID;
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }],
+         identification: [{ position: 10 }] }
+  MaintenanceID;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }],
+         identification: [{ position: 20 }] }
+         
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZIVALUEHELPMAINTTYPE', element: 'Value' },
+                                     useForValidation: true }]
+  @EndUserText.label: 'Maintenance Type'
+  MaintenanceType;
+
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }],
+         identification: [{ position: 30 }] }
+   @UI.fieldGroup: [{ qualifier: 'General', position: 20 }]
+  @EndUserText.label: 'Description'
+  Description;
+
+  @UI: { lineItem: [{ position: 40, importance: #HIGH },
+                    { type: #FOR_ACTION, dataAction: 'Start', label: 'Start' },
+                    { type: #FOR_ACTION, dataAction: 'Complete', label: 'Complete' }],
+         identification: [{ position: 40 }] }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZIVALUEHELPMAINTSTATUS', element: 'Value' },
+                                     useForValidation: true }]
+  @EndUserText.label: 'Maintenance Status'
+  Status;
+
+  @UI: { lineItem: [{ position: 50 }], identification: [{ position: 50 }] }
+  @UI.fieldGroup: [{ qualifier: 'General', position: 30 }]
+  @EndUserText.label: 'Planned Date'
+  PlannedDate;
+
+  @UI: { lineItem: [{ position: 60 }], identification: [{ position: 60 }] }
+  @UI.fieldGroup: [{ qualifier: 'General', position: 40 }]
+  @EndUserText.label: 'Technician'
+  Technician;
+
+  @UI: { lineItem: [{ position: 70 }], identification: [{ position: 70 }] }
+  @UI.fieldGroup: [{ qualifier: 'Timing', position: 20 }]
+  @EndUserText.label: 'Started At'
+  StartedAt;
+
+  @UI: { lineItem: [{ position: 80 }], identification: [{ position: 80 }] }
+  @UI.fieldGroup: [{ qualifier: 'Timing', position: 30 }]
+  @EndUserText.label: 'Completed At'
+  CompletedAt;
+}

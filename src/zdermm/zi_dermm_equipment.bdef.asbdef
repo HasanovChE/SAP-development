@@ -1,0 +1,184 @@
+managed implementation in class ZBP_I_DERMM_EQUIPMENT unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_DERMM_EQUIPMENT alias Equipment
+
+persistent table zdermm_eqp
+draft table zdermm_d_eqp
+
+lock master
+
+total etag LastChangedAt
+
+authorization master ( global, instance )
+
+etag master LocalLastChangedAt
+
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _Maintenance { create; with draft; }
+
+  field ( numbering : managed, readonly ) EquipmentUUID;
+
+field ( readonly )
+  EquipmentID,
+  LastServiceDate,
+  CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+
+  field ( mandatory )
+    EquipmentType,
+    Model,
+    SerialNumber,
+    UnitCode,
+    Location,
+    Criticality;
+
+  determination SetDefaults
+    on modify { create; }
+
+  determination CalculateReadiness
+    on modify
+    { field EquipmentType, Criticality; }
+
+  validation ValidateEquipment
+    on save
+    { create;
+      update; }
+
+  action StartMaintenance
+    result [1] $self;
+
+  action CompleteMaintenance
+    result [1] $self;
+
+  action MarkReady
+    result [1] $self;
+
+  determine action ValidateImmediate
+  {
+    validation ValidateEquipment;
+  }
+
+  side effects
+  {
+    field EquipmentType
+      affects field Criticality;
+
+    field Criticality
+      affects field ReadinessPercentage;
+
+    field UnitCode
+      affects messages;
+
+    field SerialNumber
+      affects messages;
+
+    determine action ValidateImmediate
+      executed on field UnitCode
+      affects messages;
+  }
+
+///////////////////////////////////////////////////////////////////// UOLOAD FILE
+  static action uploadFile deep parameter ZDERMM_A_FILE_UPLOAD;
+
+
+  mapping for zdermm_eqp
+  {
+    EquipmentUUID        = equipment_uuid;
+    EquipmentID          = equipment_id;
+    EquipmentType        = equipment_type;
+    Model                = model;
+    SerialNumber         = serial_number;
+    UnitCode             = unit_code;
+    Location              = location;
+    Status               = status;
+    Criticality          = criticality;
+    ReadinessPercentage  = readiness_percentage;
+    LastServiceDate      = last_service_date;
+    NextServiceDate      = next_service_date;
+    CreatedBy            = created_by;
+    CreatedAt            = created_at;
+    LastChangedBy        = last_changed_by;
+    LastChangedAt        = last_changed_at;
+    LocalLastChangedAt   = local_last_changed_at;
+  }
+}
+
+
+
+
+define behavior for ZI_DERMM_MAINTENANCE alias Maintenance
+
+persistent table zdermm_mnt
+draft table zdermm_d_mnt
+
+lock dependent by _Equipment
+authorization dependent by _Equipment
+
+etag dependent by _Equipment
+
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly )
+    MaintenanceUUID;
+
+ field ( readonly )
+  EquipmentUUID, MaintenanceID,
+  StartedAt, CompletedAt,
+  CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, MaintLocalLastChangedAt;
+
+determination SetMaintDefaults on modify { create; }
+determination SetStatusTimes on modify { field Status; }
+
+  field ( mandatory )
+    MaintenanceType,
+    Description,
+    PlannedDate,
+    Technician;
+
+  validation ValidateMaintenance
+    on save
+    {
+      create;
+      update;
+    }
+
+  action Start
+    result [1] $self;
+
+  action Complete
+    result [1] $self;
+
+  association _Equipment {with draft;}
+
+  mapping for zdermm_mnt
+  {
+    MaintenanceUUID   = maintenance_uuid;
+    EquipmentUUID     = equipment_uuid;
+    MaintenanceID     = maintenance_id;
+    MaintenanceType   = maintenance_type;
+    Description       = description;
+    Status            = status;
+    PlannedDate       = planned_date;
+    StartedAt         = started_at;
+    CompletedAt       = completed_at;
+    Technician        = technician;
+    CreatedBy         = created_by;
+    CreatedAt         = created_at;
+    LastChangedBy     = last_changed_by;
+    LastChangedAt     = last_changed_at;
+    MaintLocalLastChangedAt = maint_local_last_changed_at ;
+  }
+}
